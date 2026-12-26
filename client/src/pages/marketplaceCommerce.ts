@@ -3,8 +3,8 @@ import type { MarketplaceProduct } from "./marketplaceData";
 import { readSessionValue, writeSessionValue } from "@/lib/sessionStorage";
 
 export const MEMBER_POINTS_BALANCE = 1240;
-export const POINTS_REDEMPTION_STEP = 1000;
-export const SAR_PER_POINTS_STEP = 5;
+export const POINTS_REDEMPTION_STEP = 55;
+export const SAR_PER_POINTS_STEP = 1;
 
 export type CartItem = { product: MarketplaceProduct; quantity: number };
 

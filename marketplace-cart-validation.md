@@ -1,5 +1,9 @@
 # Marketplace cart and checkout validation
 
-The checkout rule is covered deterministically: only complete blocks of **1,000 points** are redeemable, and each block reduces the payable amount by **5 Saudi Riyals**. The implementation caps redemption at the member balance and the order total, so a negative cash balance cannot result. Cart tests cover adding a product, incrementing an existing item, changing a quantity, and removing an item when its quantity reaches zero.
+Redeem **55 points per Saudi riyal** in whole blocks. A 550-point redemption should reduce a qualifying order by 10 SAR. Limit the discount to the order value, available balance and requested points. Leave any incomplete block in the member balance. Cart and checkout labels use the same conversion settings as the calculation.
 
-The public `/marketplace/cart` and `/marketplace/checkout` entry states were reviewed at desktop and mobile viewport sizes. Both routes retain the Arabic right-to-left hierarchy, present an explicit empty-cart route, and provide a clear path back to products. The populated checkout uses the same order-summary components and values exercised by the automated cart and redemption tests. No checkout action initiates a real payment or deducts real points.
+## Earlier review
+
+The public `/marketplace/cart` and `/marketplace/checkout` entry states were reviewed at desktop and mobile viewport sizes. Both routes retain the Arabic right-to-left hierarchy, present an explicit empty-cart route, and provide a clear path back to products.
+
+These are acceptance criteria for a prototype. The revised tests have not been run. Checkout does not initiate real payments or debit real points.

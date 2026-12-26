@@ -6,20 +6,30 @@ describe("marketplace checkout calculations", () => {
   const watch = marketplaceProducts.find((product) => product.id === "xtra-watch")!;
   const headphones = marketplaceProducts.find((product) => product.id === "xtra-audio")!;
 
-  it("converts only complete 1,000-point blocks into 5 SAR discounts", () => {
-    expect(POINTS_REDEMPTION_STEP).toBe(1000);
-    expect(SAR_PER_POINTS_STEP).toBe(5);
-    expect(getRedeemablePoints(100, 1240, 1240)).toBe(1000);
-    expect(getRedeemablePoints(4, 5000, 5000)).toBe(0);
+  it("redeems 55 points per riyal in whole blocks", () => {
+    expect(POINTS_REDEMPTION_STEP).toBe(55);
+    expect(SAR_PER_POINTS_STEP).toBe(1);
+    expect(getRedeemablePoints(100, 1240, 1240)).toBe(1210);
+    expect(getRedeemablePoints(100, 54, 55)).toBe(0);
+    expect(getRedeemablePoints(100, 55, 55)).toBe(55);
+    expect(getRedeemablePoints(100, 550, 549)).toBe(495);
+    expect(getRedeemablePoints(100, 550, 0)).toBe(0);
   });
 
-  it("calculates member points redemption without allowing a negative cash total", () => {
-    const totals = calculateCheckoutTotals([{ product: watch, quantity: 1 }, { product: headphones, quantity: 2 }], 2240, 2240);
+  it("caps redemption at the order value and available points", () => {
+    expect(getRedeemablePoints(4, 5000, 5000)).toBe(220);
+    expect(getRedeemablePoints(0.99, 110, 110)).toBe(0);
+    expect(getRedeemablePoints(1.99, 110, 110)).toBe(55);
+    expect(getRedeemablePoints(100, 109, 220)).toBe(55);
+  });
+
+  it("discounts a 550-point redemption by 10 SAR and preserves unused points", () => {
+    const totals = calculateCheckoutTotals([{ product: watch, quantity: 1 }, { product: headphones, quantity: 2 }], 2240, 550);
     expect(totals.subtotal).toBe(897);
-    expect(totals.redeemedPoints).toBe(2000);
+    expect(totals.redeemedPoints).toBe(550);
     expect(totals.pointsDiscountSar).toBe(10);
     expect(totals.totalSar).toBe(887);
-    expect(totals.remainingPoints).toBe(240);
+    expect(totals.remainingPoints).toBe(1690);
   });
 
   it("adds, updates, and removes cart quantities without mutating a prior cart state", () => {
