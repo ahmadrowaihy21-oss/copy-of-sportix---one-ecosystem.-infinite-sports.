@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowUpLeft, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import { MEMBER_POINTS_BALANCE, useMarketplaceCart } from "./marketplaceCommerce";
+import { MEMBER_POINTS_BALANCE, POINTS_REDEMPTION_STEP, SAR_PER_POINTS_STEP, useMarketplaceCart } from "./marketplaceCommerce";
 import "./marketplaceCommerce.css";
 
 const logoUrl = "/manus-storage/sportix-ecosystem-approved-logo_e0eb06c5.png";
@@ -31,7 +31,7 @@ export default function MarketplaceCart() {
               </article>)}
             </section>
             <aside className="market-order-summary">
-              <p className="market-eyebrow">ملخص الطلب</p><div className="market-summary-line"><span>إجمالي المنتجات</span><b>{formatSar(subtotal)}</b></div><div className="market-summary-line market-summary-points"><span>رصيد نقاط العضو</span><b>{MEMBER_POINTS_BALANCE.toLocaleString("ar-SA")} نقطة</b></div><p className="market-summary-rule">كل 1,000 نقطة تمنحك خصماً بقيمة 5 ر.س عند إتمام الطلب.</p><div className="market-summary-total"><span>الإجمالي قبل الخصم</span><b>{formatSar(subtotal)}</b></div><button type="button" onClick={() => setLocation("/marketplace/checkout")}>إتمام الطلب <ArrowUpLeft size={18} /></button><small>الأسعار، الرصيد، والدفع هنا لأغراض العرض التجريبي فقط.</small>
+              <p className="market-eyebrow">ملخص الطلب</p><div className="market-summary-line"><span>إجمالي المنتجات</span><b>{formatSar(subtotal)}</b></div><div className="market-summary-line market-summary-points"><span>رصيد نقاط العضو</span><b>{MEMBER_POINTS_BALANCE.toLocaleString("ar-SA")} نقطة</b></div><p className="market-summary-rule">كل {POINTS_REDEMPTION_STEP} نقطة تمنحك خصمًا بقيمة {formatSar(SAR_PER_POINTS_STEP)} عند إتمام الطلب.</p><div className="market-summary-total"><span>الإجمالي قبل الخصم</span><b>{formatSar(subtotal)}</b></div><button type="button" onClick={() => setLocation("/marketplace/checkout")}>إتمام الطلب <ArrowUpLeft size={18} /></button><small>الأسعار، الرصيد، والدفع هنا لأغراض العرض التجريبي فقط.</small>
             </aside>
           </div>
         )}
